@@ -117,23 +117,23 @@ class _PantryListState extends ConsumerState<PantryList> {
   //   });
   // }
 
-  void _removeItem(GroceryItem item) async {
-    final index = _pantryItems.indexOf(item);
-    setState(() {
-      _pantryItems.remove(item);
-    });
+  // void _removeItem(GroceryItem item) async {
+  //   final index = _pantryItems.indexOf(item);
+  //   setState(() {
+  //     _pantryItems.remove(item);
+  //   });
 
-    final url = Uri.https(
-    'grocery-app-825b5-default-rtdb.firebaseio.com', 'patry-list/${item.id}.json');
-    final response = await http.delete(url);
+  //   final url = Uri.https(
+  //   'grocery-app-825b5-default-rtdb.firebaseio.com', 'patry-list/${item.id}.json');
+  //   final response = await http.delete(url);
 
-    if(response.statusCode >= 400){
-      //optional add error message
-      setState(() {
-        _pantryItems.insert(index, item);
-      });
-    }
-  }
+  //   if(response.statusCode >= 400){
+  //     //optional add error message
+  //     setState(() {
+  //       _pantryItems.insert(index, item);
+  //     });
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
