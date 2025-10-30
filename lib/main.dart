@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
-
 import 'package:shopping_app/widgets/grocery_list.dart';
+import 'package:shopping_app/widgets/tabs.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const ProviderScope (
+    child: MyApp()
+    ),
+  );
 }
+
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -23,7 +28,7 @@ class MyApp extends StatelessWidget {
         ),
         scaffoldBackgroundColor: const Color.fromARGB(255, 50, 58, 60),
       ),
-      home: const GroceryList(),
+      home: const TabsScreen(),
     );
   }
 }

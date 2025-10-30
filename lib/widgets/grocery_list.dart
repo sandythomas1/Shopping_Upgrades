@@ -83,7 +83,7 @@ class _GroceryListState extends State<GroceryList> {
     });
 
     final url = Uri.https(
-      'flutter-prep-ff198-default-rtdb.firebaseio.com',
+      'grocery-app-825b5-default-rtdb.firebaseio.com',
       'shopping-list/${item.id}.json',
     );
 
@@ -107,7 +107,7 @@ class _GroceryListState extends State<GroceryList> {
     });
 
     final url = Uri.https(
-      'flutter-prep-ff198-default-rtdb.firebaseio.com',
+      'grocery-app-825b5-default-rtdb.firebaseio.com',
       'shopping-list/${item.id}.json',
     );
 

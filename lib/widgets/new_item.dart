@@ -1,9 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+
 import 'package:shopping_app/data/categories.dart';
 import 'package:shopping_app/models/category.dart';
 import 'package:shopping_app/models/grocery_item.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 
 class NewItem extends StatefulWidget {
   const NewItem({super.key});
@@ -28,9 +30,8 @@ class _NewItemState extends State<NewItem> {
         _isSending = true;
       });
       final url = Uri.https(
-        'flutter-prep-ff198-default-rtdb.firebaseio.com',
-        'shopping-list.json',
-      );
+          'grocery-app-825b5-default-rtdb.firebaseio.com', 'shopping-list.json');
+
       final response = await http.post(
         url,
         headers: {
@@ -47,15 +48,16 @@ class _NewItemState extends State<NewItem> {
 
       final Map<String, dynamic> resData = json.decode(response.body);
 
-      if (!context.mounted){
+      if (!context.mounted) {
         return;
-      } 
+      }
 
-      Navigator.of(context).pop(GroceryItem(
-          id: resData['name'], 
-          name: _enteredName, 
-          quantity: _enteredQuantity, 
-          category: _selectedCategory
+      Navigator.of(context).pop(
+        GroceryItem(
+          id: resData['name'],
+          name: _enteredName,
+          quantity: _enteredQuantity,
+          category: _selectedCategory,
         ),
       );
     }
@@ -88,9 +90,12 @@ class _NewItemState extends State<NewItem> {
                   return null;
                 },
                 onSaved: (value) {
+                  // if (value == null) {
+                  //   return;
+                  // }
                   _enteredName = value!;
                 },
-              ),
+              ), // instead of TextField()
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -99,13 +104,14 @@ class _NewItemState extends State<NewItem> {
                       decoration: const InputDecoration(
                         label: Text('Quantity'),
                       ),
+                      keyboardType: TextInputType.number,
                       initialValue: _enteredQuantity.toString(),
                       validator: (value) {
                         if (value == null ||
                             value.isEmpty ||
                             int.tryParse(value) == null ||
                             int.tryParse(value)! <= 0) {
-                          return 'Must be a valid positive number.';
+                          return 'Must be a valid, positive number.';
                         }
                         return null;
                       },
@@ -144,27 +150,28 @@ class _NewItemState extends State<NewItem> {
                   ),
                 ],
               ),
+              const SizedBox(height: 12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   TextButton(
                     onPressed: _isSending
-                     ? null 
-                     : () {
-                      _formKey.currentState!.reset();
-                    },
+                        ? null
+                        : () {
+                            _formKey.currentState!.reset();
+                          },
                     child: const Text('Reset'),
                   ),
                   ElevatedButton(
                     onPressed: _isSending ? null : _saveItem,
-                    child:  _isSending 
-                      ? const SizedBox(
-                          height: 16, 
-                          width: 16, 
-                          child: CircularProgressIndicator(),
-                      )
-                       : const Text('Add Item'),
-                  ),
+                    child: _isSending
+                        ? const SizedBox(
+                            height: 16,
+                            width: 16,
+                            child: CircularProgressIndicator(),
+                          )
+                        : const Text('Add Item'),
+                  )
                 ],
               ),
             ],
